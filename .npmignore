@@ -1,0 +1,16 @@
+# Source files
+src/
+tests/
+examples/
+
+# Config files
+tsconfig.json
+vitest.config.ts
+.gitignore
+.vscode/
+
+# Development files
+*.test.ts
+coverage/
+.DS_Store
+node_modules/
