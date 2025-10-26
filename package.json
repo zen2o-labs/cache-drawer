@@ -1,0 +1,65 @@
+{
+  "name": "@zen2o-labs/cash-drawer",
+  "version": "1.0.0",
+  "description": "Generic cache manager for VS Code extensions with persistent storage",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "esbuild src/index.ts --bundle --platform=node --target=node16 --format=cjs --outfile=dist/index.js --external:vscode",
+    "build:esm": "esbuild src/index.ts --bundle --platform=node --target=node16 --format=esm --outfile=dist/index.mjs --external:vscode",
+    "build:types": "tsc --emitDeclarationOnly --declaration --declarationMap --outDir dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run build && npm test",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "vscode",
+    "vscode-extension",
+    "cache",
+    "cache-manager",
+    "storage",
+    "typescript"
+  ],
+  "author": "thehrik <hrik05malaka@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zen2o-labs/cash-drawer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zen2o-labs/cash-drawer/issues"
+  },
+  "homepage": "https://github.com/zen2o-labs/cash-drawer#readme",
+  "engines": {
+    "node": ">=16.0.0",
+    "vscode": "^1.70.0"
+  },
+  "peerDependencies": {
+    "vscode": "^1.70.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.23",
+    "@types/vscode": "^1.105.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}
